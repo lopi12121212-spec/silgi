@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e9edf2">
+<title>운전면허 실기 연습 채점표</title>
+<meta name="description" content="같이 탄 사람이 누르면 기능시험과 도로주행 점수가 바로 나와요.">
+<style>
+:root{--bg:#e9edf2;--paper:#fff;--ink:#141d29;--sub:#566272;--line:#cfd7e0;--blue:#0b57a4;--blue-deep:#083f78;--red:#c4231c;--red-bg:#fbeae8;--yellow:#f6b911}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
+.name{font-size:15px;font-weight:700;color:var(--sub)}
+h1{font-size:32px;line-height:1.25;font-weight:800;letter-spacing:-.03em;margin:6px 0 10px}
+.lead{color:var(--sub);margin-bottom:20px}
+.pick{display:grid;gap:10px}
+.pick button{background:var(--blue);color:#fff;border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:1fr auto;align-items:baseline}
+.pick button:active{background:var(--blue-deep)}
+.pick b{font-size:25px;font-weight:800;letter-spacing:-.02em}
+.pick i{font-style:normal;font-weight:700}
+.pick span{grid-column:1/-1;font-size:15px;color:#dbe8f6}
+.warn{margin-top:14px;font-size:15px;font-weight:600;color:var(--red)}
+h2{font-size:20px;font-weight:800;letter-spacing:-.015em;margin:32px 0 8px}
+.top{list-style:none;padding:0;background:var(--paper);border-radius:14px;padding:4px 16px}
+.top li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:11px 0;font-size:16px}
+.top li+li{border-top:1px solid var(--line)}
+.top b{font-variant-numeric:tabular-nums;color:var(--red)}
+.rows{margin-top:24px;background:var(--paper);border-radius:14px}
+.rows button,.rows a{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:14px 18px;min-height:54px;font-weight:700;color:inherit;text-decoration:none}
+.rows>*+*{border-top:1px solid var(--line)}
+.rows span{font-weight:500;font-size:15px;color:var(--sub);text-align:right}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.6;color:var(--sub)}
+footer a{color:inherit}
+.bar{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;padding:max(8px,env(safe-area-inset-top)) 20px 10px}
+.bar>div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:60px 1fr 60px;align-items:center}
+.bar button{min-height:44px;font-weight:700;font-size:16px}
+.bar button:last-child{text-align:right}.bar button:disabled{opacity:.35}
+.pt{text-align:center;font-variant-numeric:tabular-nums;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.pt small{display:block;font-size:14px;letter-spacing:0;font-weight:600;margin-top:4px;color:#c9d4e2}
+.bar.fail{background:var(--red)}.bar.fail small{color:#fff}
+.list{max-width:520px;margin:0 auto;padding:4px 20px 120px}
+.grp{font-size:15px;font-weight:700;color:var(--sub);margin:20px 0 6px}
+.it{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;width:100%;background:var(--paper);padding:12px 14px;min-height:56px;border-radius:12px;margin-bottom:6px;font-size:16px;line-height:1.42;border:1.5px solid transparent}
+.it em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap}
+.it.on{border-color:var(--red);background:var(--red-bg)}.it.on em{color:var(--red)}
+.it.out em{color:var(--red)}
+.dock{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(#e9edf200,var(--bg) 22%);padding:22px 20px calc(16px + env(safe-area-inset-bottom))}
+.go{display:block;width:100%;max-width:480px;margin:0 auto;background:var(--ink);color:#fff;border-radius:12px;min-height:54px;text-align:center;font-weight:800;font-size:18px}
+.go.sec{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);margin-top:10px}
+.score{font-size:76px;line-height:1;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:10px 0 8px}
+.score i{font-style:normal;font-size:22px;letter-spacing:0;color:var(--sub);margin-left:6px;font-weight:600}
+.res p{color:var(--sub);margin-bottom:18px}.res .top{margin-bottom:20px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript>자바스크립트를 켜야 채점할 수 있어요.</noscript>
+<script>
+(()=>{'use strict';
+/* 계정을 만들면 여기에 아이디를 적는다. 비어 있으면 화면에 나오지 않는다. */
+const INSTAGRAM='';
+/* [묶음, [[내용, 감점, 여러 번 깎이면 1]]] 출처: 도로교통법 시행규칙 별표 24·26 (2026. 2. 24. 개정) */
+const T={
+gi:{name:'기능시험',pass:80,sub:'80점부터 합격. 감점 14개, 실격 7개',
+ items:[
+ ['출발 전 조작 (이 중 일부만 나와요)',[['시키는 대로 기어를 바꾸지 못함',5],['전조등 상향, 하향을 켜지 못함',5],['방향지시등을 켜지 못함',5],['와이퍼를 켜지 못함',5]]],
+ ['출발과 종료',[['출발하거나 끝낼 때 방향지시등을 안 켬 (각각 한 번씩)',5,1]]],
+ ['주행',[['바퀴가 중앙선, 차선, 길가장자리선에 닿거나 넘어감',15],['시동을 꺼뜨림, 또는 엔진 4천 RPM 이상',5,1],['가속구간이 아닌데 시속 20km를 넘김, 또는 전체 시간을 5초 넘길 때마다',3,1]]],
+ ['코스',[['경사로에서 출발할 때 뒤로 50cm 이상 밀림',10],['좌회전이나 우회전에서 방향지시등을 안 켬',5],['교차로에서 이유 없이 20초 이상 멈춤',5],['직각주차에서 선을 밟음, 주차브레이크를 안 채움, 120초를 넘김',10,1],['돌발등에 2초 안에 못 멈춤, 3초 안에 비상등을 안 켬, 출발할 때 비상등을 안 끔',10],['가속구간에서 시속 20km를 못 넘김',10]]]],
+ out:['안전띠를 안 맴','사고를 내거나 바퀴가 연석에 닿음','시험관의 지시를 따르지 않음','출발 지시 뒤 30초 안에 출발하지 못함','경사로 정지, 주차 확인선, 가속코스 기어변속 등 코스를 빠뜨림','경사로에서 30초를 넘기거나 뒤로 1m 이상 밀림','교차로 신호위반, 또는 앞 범퍼가 정지선을 넘음']},
+do:{name:'도로주행',pass:70,sub:'70점부터 합격. 감점 46개, 실격 11개',
+ items:[
+ ['진로 변경',[['고개를 돌리거나 거울로 안전을 확인하지 않음',10,1],['방향지시등을 안 켬',7,1],['30m 전부터 켜지 않음',7,1],['다 옮기기 전에 끔',7,1],['다 옮기고도 안 끔',7,1],['한 번에 2차로 이상 연속으로 옮김',7,1],['교차로, 횡단보도처럼 금지된 곳에서 옮김',7,1],['무리하게 옮기거나, 옮길 때를 놓쳐 뒤차를 방해함',7,1]]],
+ ['교차로와 횡단보도',[['좌회전, 우회전 등 서행할 곳에서 서행하지 않음',10,1],['일시정지할 곳에서 멈추지 않음',10,1],['횡단보도 앞에서 서행하지 않거나 정지선을 넘음',10,1],['우회전은 오른쪽, 좌회전은 중심 안쪽으로 돌지 않음',7,1],['신호를 켠 다른 차의 회전을 방해함',7,1],['꼬리 물기',7,1],['신호 없는 교차로에서 양보하지 않음',7,1],['우회전 직전에 오른쪽 옆을 확인하지 않음',7,1]]],
+ ['출발',[['문을 완전히 닫지 않고 출발',5,1],['타기 전후로 차 주변을 확인하지 않음',7,1],['주차브레이크를 풀지 않고 출발',10,1],['20초 안에 출발하지 못함',10,1],['시동이 꺼진 뒤 10초 안에 다시 못 켬',7,1],['늦게 출발해 다른 차를 방해함',7,1],['조작이 서툴러 시동을 꺼뜨림',7,1],['급출발하거나 엔진을 헛돌림',7,1],['차가 심하게 떨림',5,1],['길가에서 출발할 때 방향지시등을 안 켬',5,1],['차로에 다 들어가기 전에 방향지시등을 끔',5,1],['차로에 들어간 뒤에도 방향지시등을 안 끔',5,1],['시동이 켜져 있는데 또 시동을 검',5,1]]],
+ ['속도와 정지',[['주변 차보다 너무 느리게 달림',5,1],['속도가 들쭉날쭉함',5,1],['기어가 안 맞아 속도를 못 냄',5,1],['멈추기 전에 미리 중립에 둠',5,1],['멈춰야 할 때 브레이크로 발을 옮겨 두지 않음',5,1],['멈춰 있는 동안 브레이크를 밟지 않음',5,1],['급브레이크',7,1],['10초 이상 멈출 때 기어를 중립에 두지 않음',5,1]]],
+ ['핸들과 차로',[['한 손이나 아래쪽만 잡음, 핸들을 늦게 풂',7,1],['옆 차나 장애물과 1m를 두지 않음',7,1],['차로를 물거나 넘음',5,1],['맞지 않는 차로로 달림',7,1],['앞지르기 방법을 어김',7,1],['끼어들기',7,1]]],
+ ['끝낼 때',[['주차브레이크를 안 채움',5],['시동을 안 끔',5],['기어를 P에 두지 않음 (수동은 1단이나 후진)',5]]]],
+ out:['안전띠를 안 맴','신호나 지시를 따르지 않음','보행자를 보호하지 않음','어린이, 노인, 장애인 보호구역에서 제한속도를 넘김','다른 곳에서 제한속도를 시속 10km 넘게 어김','중앙선을 넘음','긴급자동차에 양보하지 않음','어린이 통학버스 보호 의무를 어김','출발 불능, 시동 꺼짐, 급브레이크, 급출발이 3회 이상','안전거리를 안 지키거나 뒤로 1m 이상 밀려 사고가 날 뻔함, 또는 사고를 냄','시험관의 지시를 따르지 않음, 휴대전화 사용, 음주 등']}};
+const app=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let k=null,log=[];
+const flat=t=>t.items.flatMap(g=>g[1]);
+const point=()=>100-log.reduce((s,x)=>s+(x.o?0:flat(T[k])[x.i][1]),0), out=()=>log.some(x=>x.o);
+const enter=()=>{if(!history.state||!history.state.in)history.pushState({in:1},'')};
+const leave=()=>{if(history.state&&history.state.in)history.back();else home()};
+addEventListener('popstate',()=>home());
+function home(){k=null;log=[];
+ const heavy=[['기능','차선이나 중앙선을 밟음',15],['기능','돌발등에 2초 안에 못 멈춤',10],['기능','가속구간에서 시속 20km를 못 넘김',10],['도로','옮기기 전에 고개로 확인하지 않음',10],['도로','횡단보도 정지선을 넘음',10]];
+ app.innerHTML=`<div class="wrap"><p class="name">운전면허 실기 연습 채점표</p><h1>같이 탄 사람이 <br>채점해 주세요</h1><p class="lead">실수할 때마다 누르면 점수가 바로 나와요.</p>
+ <div class="pick">${Object.entries(T).map(([id,t])=>`<button data-k="${id}"><b>${t.name}</b><i>채점 시작</i><span>${t.sub}</span></button>`).join('')}</div>
+ <p class="warn">운전하는 사람은 누르지 마세요.</p>
+ <p class="warn">도로에서는 뒷자리 사람이 누르세요. 조수석에는 그 차를 운전할 수 있는 면허를 딴 지 2년 넘고 정지 중이 아닌 사람이 타서 봐 줘야 해요. 차에 주행연습 표지도 붙여요. 혼자 나가면 연습면허가 취소돼요.</p>
+ <h2>한 번에 크게 깎이는 실수</h2><ul class="top">${heavy.map(h=>`<li><span>${h[0]}. ${h[1]}</span><b>-${h[2]}</b></li>`).join('')}</ul>
+ <div class="rows"><button data-share>같이 연습할 사람에게 보내기<span></span></button><a href="https://lopi12121212-spec.github.io/pilgi/">필기부터 준비하기<span>벼락치기 1,101문제</span></a></div>
+ <footer>기준: 도로교통법 시행규칙 별표 24, 별표 26 (2026년 2월 24일 개정). 1종 보통과 2종 보통에 맞췄어요. 긴 원문은 짧게 풀어 썼어요. <a href="https://www.safedriving.or.kr/dtGuide/selectDtGuide11.do" target="_blank" rel="noopener">원문 보기</a><br>공단과 관계없는 개인이 만든 연습용이에요.${INSTAGRAM?`<br><a href="https://www.instagram.com/${esc(INSTAGRAM)}/" target="_blank" rel="noopener">@${esc(INSTAGRAM)}</a>`:''}</footer></div>`;
+ scrollTo(0,0)}
+function sheet(){const t=T[k];let i=-1;
+ app.innerHTML=`<div class="bar"><div><button data-exit>나가기</button><div class="pt" aria-live="polite"></div><button data-undo>취소</button></div></div>
+ <div class="list">${t.items.map(g=>`<p class="grp">${g[0]}</p>${g[1].map(x=>{i++;return`<button class="it" data-i="${i}"><span>${x[0]}</span><em></em></button>`}).join('')}`).join('')}
+ <p class="grp">바로 실격</p>${t.out.map((x,j)=>`<button class="it out" data-o="${j}"><span>${x}</span><em>실격</em></button>`).join('')}</div>
+ <div class="dock"><button class="go" data-end>채점 끝내기</button></div>`;paint();scrollTo(0,0)}
+function paint(){const t=T[k],p=point(),f=out()||p<t.pass,F=flat(t);
+ document.querySelector('.bar').classList.toggle('fail',f);
+ document.querySelector('.pt').innerHTML=`${Math.max(0,p)}<small>${out()?'실격':f?'불합격':p===t.pass?'딱 합격선이에요':`${p-t.pass}점 더 깎여도 합격`}</small>`;
+ document.querySelector('[data-undo]').disabled=!log.length;
+ document.querySelectorAll('[data-i]').forEach(b=>{const n=log.filter(x=>!x.o&&x.i===+b.dataset.i).length;b.classList.toggle('on',n>0);b.lastChild.textContent=`-${F[b.dataset.i][1]}${n>1?` × ${n}`:''}`});
+ document.querySelectorAll('[data-o]').forEach(b=>b.classList.toggle('on',log.some(x=>x.o&&x.i===+b.dataset.o)))}
+function result(){const t=T[k],p=Math.max(0,point()),o=out(),F=flat(t),m={};log.forEach(x=>{const id=(x.o?'o':'i')+x.i;m[id]=(m[id]||0)+1});
+ const rows=Object.entries(m).map(([id,n])=>{const j=+id.slice(1);return id[0]==='o'?[t.out[j],'실격',999]:[F[j][0]+(n>1?` (${n}번)`:''),'-'+F[j][1]*n,F[j][1]*n]}).sort((a,b)=>b[2]-a[2]);
+ app.innerHTML=`<div class="wrap res"><p class="name">${t.name} 연습 결과</p><h1>${o?'실격이에요':p>=t.pass?'합격선을 넘었어요':`합격까지 ${t.pass-p}점 모자라요`}</h1><div class="score">${p}<i>/ 100점</i></div><p>합격선은 ${t.pass}점이에요.</p>
+ ${rows.length?`<ul class="top">${rows.map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('')}</ul>`:'<p>깎인 항목이 없어요.</p>'}
+ <button class="go" data-k="${k}">다시 채점하기</button><button class="go sec" data-exit>처음으로</button></div>`;scrollTo(0,0)}
+app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.k){k=d.k;log=[];enter();sheet()}
+ else if('exit'in d)leave();
+ else if('undo'in d){log.pop();paint()}
+ else if('end'in d)result();
+ else if(d.i){const i=+d.i,x=flat(T[k])[i];if(!x[2]&&log.some(y=>!y.o&&y.i===i))log=log.filter(y=>y.o||y.i!==i);else log.push({i});paint()}
+ else if(d.o){const i=+d.o;if(log.some(y=>y.o&&y.i===i))log=log.filter(y=>!(y.o&&y.i===i));else log.push({i,o:1});paint()}
+ else if('share'in d){const s={title:document.title,text:'나 운전 연습할 때 같이 타서 이걸로 채점해 줘',url:location.href.split('#')[0]};try{if(navigator.share)await navigator.share(s);else{await navigator.clipboard.writeText(s.text+' '+s.url);b.lastChild.textContent='복사했어요'}}catch(_){}}
+});
+home()})();
+</script>
+</body>
+</html>
